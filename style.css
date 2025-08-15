@@ -1,0 +1,101 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at center, #050505 0%, #0d0d0d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif; /* Sci-fi font */
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Subtle animated scan-lines for sci-fi feel */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation: scanlines 2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 4px; }
+}
+
+/* Main container */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(15, 15, 30, 0.5);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 30px rgba(255, 0, 255, 0.05);
+  animation: panelGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes panelGlow {
+  0% { box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(255, 0, 255, 0.05); }
+  100% { box-shadow: 0 0 25px rgba(0, 255, 255, 0.6), inset 0 0 25px rgba(255, 0, 255, 0.1); }
+}
+
+/* Banner text */
+#banner span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #0ff;
+  text-shadow: 0 0 5px #0ff, 0 0 15px #0ff;
+}
+
+/* Clock display */
+#clock {
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 20px 50px;
+  border-radius: 12px;
+  background: rgba(10, 10, 25, 0.6);
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  color: #0ff;
+  text-shadow: 0 0 5px #0ff, 0 0 15px #0ff, 0 0 30px #f0f;
+  animation: clockPulse 2s ease-in-out infinite;
+}
+
+@keyframes clockPulse {
+  0% { text-shadow: 0 0 5px #0ff, 0 0 15px #0ff, 0 0 30px #f0f; }
+  50% { text-shadow: 0 0 10px #0ff, 0 0 25px #0ff, 0 0 40px #f0f; }
+  100% { text-shadow: 0 0 5px #0ff, 0 0 15px #0ff, 0 0 30px #f0f; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #clock {
+    font-size: 2.5rem;
+    padding: 15px 30px;
+  }
+  #banner span {
+    font-size: 1rem;
+  }
+}
